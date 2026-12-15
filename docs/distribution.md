@@ -46,7 +46,7 @@ brew audit --strict --online bwente/tap/hdhr-legacy
 - **Runtime:** `hdhomerun_config` from the `libhdhomerun` dependency. The CLI uses `$HDHOMERUN_CONFIG` if set, otherwise looks in `/opt/homebrew/bin`, `/usr/local/bin` and `PATH`.
 - **`brew test`:** offline only. It checks `--version`, parses a five-line scan transcript, and checks the exact registration payload. It never touches a tuner or the network.
 
-## Verification status (2026-12-14)
+## Verification status (2026-12-14, updated the same night)
 
 | Check | Result |
 |-------|--------|
@@ -55,15 +55,9 @@ brew audit --strict --online bwente/tap/hdhr-legacy
 | `brew style` on the formula installed in a tap | ✅ clean |
 | v0.1.0 release tarball (sha256 `1caab349…89ed`, stable across downloads) builds and passes the formula test steps | ✅ |
 | `brew tap bwente/tap` from GitHub | ✅ |
-| `brew install --build-from-source` via a local tap | ⛔ blocked on the dev Mac: Homebrew refuses to build because the installed Command Line Tools predate macOS 27 |
-| `brew audit --strict` | ⛔ blocked by the same check |
+| `brew install --build-from-source bwente/tap/hdhr-legacy` (after `brew trust bwente/tap`) | ✅ built in 13 s (Command Line Tools 27.3, Xcode 27.2, macOS 27.0.1) |
+| `brew test` | ✅ exit 0 |
+| `brew audit --strict --online` and `brew audit --new` | ✅ exit 0, no findings |
+| Installed binary against real hardware (`discover`, `status`, `verify`) | ✅ |
 
-To unblock the full Homebrew run on the dev Mac, update the Command Line Tools for Xcode 27 from Software Update. If no update is offered:
-
-```bash
-sudo rm -rf /Library/Developer/CommandLineTools
-```
-
-```bash
-sudo xcode-select --install
-```
+Homebrew prints a "Tier 3 configuration" / "building from source is not supported" notice on macOS 27. That is Homebrew's general support-tier warning for the new OS, not a problem with this formula.
