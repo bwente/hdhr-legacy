@@ -33,6 +33,7 @@
 - [x] Tap published: https://github.com/bwente/homebrew-tap
 - [x] v0.1.0 tagged; formula sha256 filled in
 - [x] v0.2.0: adds `hdhr-legacy review`
+- [x] v0.2.1: versioned User-Agent; `register` IP fallback (`--ip`)
 - [x] Full `brew install` / `brew test` / `brew audit --strict --online` / `brew audit --new` from the published tap: all pass
 
 ## Phase 3: SwiftUI application (deferred; build only if non-technical users need it)
