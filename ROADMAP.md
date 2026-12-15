@@ -25,8 +25,8 @@
 - [x] Formula template `packaging/homebrew/hdhr-legacy.rb`; its build and test steps verified on a clean tarball
 - [x] License: LGPL-2.1-or-later
 - [x] GitHub repo: https://github.com/bwente/hdhr-legacy
-- [ ] Create the `bwente/homebrew-tap` repo
-- [ ] Tag v0.1.0, fill in the sha256, publish the tap
+- [x] Tap published: https://github.com/bwente/homebrew-tap
+- [x] v0.1.0 tagged; formula sha256 filled in
 - [ ] Full `brew install` / `brew test` / `brew audit` run (needs Command Line Tools updated for macOS 27)
 
 ## Phase 3: SwiftUI application (deferred; build only if non-technical users need it)

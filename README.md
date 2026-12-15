@@ -11,11 +11,13 @@ Legacy tuners keep no channel lineup on the device. The official app reads their
 
 ## Command-line tool
 
-Install with Homebrew once a release is published (see [docs/distribution.md](docs/distribution.md)):
+Install with Homebrew:
 
 ```bash
 brew install bwente/tap/hdhr-legacy
 ```
+
+Recent Homebrew versions may ask you to trust the tap first: `brew trust bwente/tap`.
 
 Or build from source:
 

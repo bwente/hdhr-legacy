@@ -4,12 +4,14 @@
 [packaging/homebrew/hdhr-legacy.rb](../packaging/homebrew/hdhr-legacy.rb). It builds from source with
 SwiftPM and pulls in `libhdhomerun`, which provides `hdhomerun_config`, as a dependency.
 
-## End-user install (once published)
+## End-user install
 
 ```bash
 brew install bwente/tap/hdhr-legacy
 hdhr-legacy discover
 ```
+
+Homebrew 7 refuses to load formulas from a tap it does not trust ("Refusing to load formula … from untrusted tap"). If that appears, run `brew trust bwente/tap` and retry.
 
 ## Publishing a release
 
@@ -17,7 +19,7 @@ Prerequisites, all one-time decisions for the maintainer:
 
 1. ~~Choose a license~~ Done: `LGPL-2.1-or-later` (matches libhdhomerun). `LICENSE` is in the repo and the formula has the `license` line.
 2. ~~Create the GitHub repository~~ Done: https://github.com/bwente/hdhr-legacy
-3. **Create the tap repository** `bwente/homebrew-tap` (the `homebrew-` prefix is required). Add `Formula/`.
+3. ~~Create the tap repository~~ Done: https://github.com/bwente/homebrew-tap
 
 For each release:
 
@@ -51,6 +53,8 @@ brew audit --strict --online bwente/tap/hdhr-legacy
 | Formula's build command on a clean source tarball | ✅ release build OK; binary links only system libraries |
 | Formula's test steps (version, parse, payload) | ✅ pass |
 | `brew style` on the formula installed in a tap | ✅ clean |
+| v0.1.0 release tarball (sha256 `1caab349…89ed`, stable across downloads) builds and passes the formula test steps | ✅ |
+| `brew tap bwente/tap` from GitHub | ✅ |
 | `brew install --build-from-source` via a local tap | ⛔ blocked on the dev Mac: Homebrew refuses to build because the installed Command Line Tools predate macOS 27 |
 | `brew audit --strict` | ⛔ blocked by the same check |
 
