@@ -1,0 +1,347 @@
+[
+  {
+    "GuideNumber": "4.1",
+    "GuideName": "SA39",
+    "URL": "hdhomerun://1234ABCD/ch623000000-6"
+  },
+  {
+    "GuideNumber": "4.2",
+    "GuideName": "SA40",
+    "URL": "hdhomerun://1234ABCD/ch623000000-7"
+  },
+  {
+    "GuideNumber": "4.3",
+    "GuideName": "SA41",
+    "URL": "hdhomerun://1234ABCD/ch623000000-8"
+  },
+  {
+    "GuideNumber": "5.1",
+    "GuideName": "SA14",
+    "URL": "hdhomerun://1234ABCD/ch213000000-5"
+  },
+  {
+    "GuideNumber": "5.2",
+    "GuideName": "Shop25.",
+    "URL": "hdhomerun://1234ABCD/ch57000000-5"
+  },
+  {
+    "GuideNumber": "5.3",
+    "GuideName": "Net F 32",
+    "URL": "hdhomerun://1234ABCD/ch683000000-9"
+  },
+  {
+    "GuideNumber": "5.4",
+    "GuideName": "Shop4.",
+    "URL": "hdhomerun://1234ABCD/ch671000000-4"
+  },
+  {
+    "GuideNumber": "8.1",
+    "GuideName": "SA52-DT",
+    "URL": "hdhomerun://1234ABCD/ch509000000-10"
+  },
+  {
+    "GuideNumber": "8.2",
+    "GuideName": "SA50-DT",
+    "URL": "hdhomerun://1234ABCD/ch509000000-6"
+  },
+  {
+    "GuideNumber": "8.4",
+    "GuideName": "SA51-DT",
+    "URL": "hdhomerun://1234ABCD/ch509000000-8"
+  },
+  {
+    "GuideNumber": "8.6",
+    "GuideName": "SA49-DT",
+    "URL": "hdhomerun://1234ABCD/ch509000000-4"
+  },
+  {
+    "GuideNumber": "12.1",
+    "GuideName": "SA21",
+    "URL": "hdhomerun://1234ABCD/ch57000000-1"
+  },
+  {
+    "GuideNumber": "12.2",
+    "GuideName": "SA22",
+    "URL": "hdhomerun://1234ABCD/ch57000000-2"
+  },
+  {
+    "GuideNumber": "12.4",
+    "GuideName": "SA24",
+    "URL": "hdhomerun://1234ABCD/ch57000000-4"
+  },
+  {
+    "GuideNumber": "22.1",
+    "GuideName": "Net P 16",
+    "URL": "hdhomerun://1234ABCD/ch545000000-3"
+  },
+  {
+    "GuideNumber": "22.2",
+    "GuideName": "SA17",
+    "URL": "hdhomerun://1234ABCD/ch545000000-4"
+  },
+  {
+    "GuideNumber": "22.3",
+    "GuideName": "SA18",
+    "URL": "hdhomerun://1234ABCD/ch545000000-5"
+  },
+  {
+    "GuideNumber": "22.4",
+    "GuideName": "SA19",
+    "URL": "hdhomerun://1234ABCD/ch545000000-6"
+  },
+  {
+    "GuideNumber": "22.5",
+    "GuideName": "SA20",
+    "URL": "hdhomerun://1234ABCD/ch545000000-7"
+  },
+  {
+    "GuideNumber": "23.1",
+    "GuideName": "SA12",
+    "URL": "hdhomerun://1234ABCD/ch213000000-3"
+  },
+  {
+    "GuideNumber": "23.2",
+    "GuideName": "SA13",
+    "URL": "hdhomerun://1234ABCD/ch213000000-4"
+  },
+  {
+    "GuideNumber": "23.3",
+    "GuideName": "Net O 15",
+    "URL": "hdhomerun://1234ABCD/ch213000000-6"
+  },
+  {
+    "GuideNumber": "26.1",
+    "GuideName": "SA06-DT",
+    "URL": "hdhomerun://1234ABCD/ch557000000-3"
+  },
+  {
+    "GuideNumber": "26.2",
+    "GuideName": "SA07",
+    "URL": "hdhomerun://1234ABCD/ch557000000-4"
+  },
+  {
+    "GuideNumber": "26.3",
+    "GuideName": "SA08",
+    "URL": "hdhomerun://1234ABCD/ch557000000-5"
+  },
+  {
+    "GuideNumber": "26.4",
+    "GuideName": "SA09",
+    "URL": "hdhomerun://1234ABCD/ch557000000-6"
+  },
+  {
+    "GuideNumber": "26.5",
+    "GuideName": "Net J 10",
+    "URL": "hdhomerun://1234ABCD/ch557000000-7"
+  },
+  {
+    "GuideNumber": "30.1",
+    "GuideName": "SA42-DT",
+    "URL": "hdhomerun://1234ABCD/ch183000000-1"
+  },
+  {
+    "GuideNumber": "30.2",
+    "GuideName": "SA43",
+    "URL": "hdhomerun://1234ABCD/ch183000000-2"
+  },
+  {
+    "GuideNumber": "30.3",
+    "GuideName": "SA44",
+    "URL": "hdhomerun://1234ABCD/ch183000000-3"
+  },
+  {
+    "GuideNumber": "30.4",
+    "GuideName": "SA45",
+    "URL": "hdhomerun://1234ABCD/ch183000000-4"
+  },
+  {
+    "GuideNumber": "30.5",
+    "GuideName": "SA46",
+    "URL": "hdhomerun://1234ABCD/ch183000000-5"
+  },
+  {
+    "GuideNumber": "30.7",
+    "GuideName": "SA47",
+    "URL": "hdhomerun://1234ABCD/ch183000000-7"
+  },
+  {
+    "GuideNumber": "30.8",
+    "GuideName": "SA48",
+    "URL": "hdhomerun://1234ABCD/ch183000000-8"
+  },
+  {
+    "GuideNumber": "41.1",
+    "GuideName": "SA54-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-3"
+  },
+  {
+    "GuideNumber": "41.2",
+    "GuideName": "SA55-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-4"
+  },
+  {
+    "GuideNumber": "41.3",
+    "GuideName": "SA56-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-5"
+  },
+  {
+    "GuideNumber": "41.4",
+    "GuideName": "SA57-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-6"
+  },
+  {
+    "GuideNumber": "41.5",
+    "GuideName": "SA58-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-7"
+  },
+  {
+    "GuideNumber": "41.6",
+    "GuideName": "SA59-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-8"
+  },
+  {
+    "GuideNumber": "41.7",
+    "GuideName": "SA60-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-9"
+  },
+  {
+    "GuideNumber": "41.8",
+    "GuideName": "SA61-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-10"
+  },
+  {
+    "GuideNumber": "41.9",
+    "GuideName": "SA62-DT",
+    "URL": "hdhomerun://1234ABCD/ch539000000-11"
+  },
+  {
+    "GuideNumber": "41.10",
+    "GuideName": "SA63",
+    "URL": "hdhomerun://1234ABCD/ch539000000-12"
+  },
+  {
+    "GuideNumber": "41.11",
+    "GuideName": "SA64",
+    "URL": "hdhomerun://1234ABCD/ch539000000-13"
+  },
+  {
+    "GuideNumber": "41.12",
+    "GuideName": "SA65",
+    "URL": "hdhomerun://1234ABCD/ch539000000-14"
+  },
+  {
+    "GuideNumber": "41.13",
+    "GuideName": "SA66",
+    "URL": "hdhomerun://1234ABCD/ch539000000-15"
+  },
+  {
+    "GuideNumber": "41.14",
+    "GuideName": "SA67",
+    "URL": "hdhomerun://1234ABCD/ch539000000-16"
+  },
+  {
+    "GuideNumber": "41.15",
+    "GuideName": "SA68",
+    "URL": "hdhomerun://1234ABCD/ch539000000-17"
+  },
+  {
+    "GuideNumber": "42.1",
+    "GuideName": "SA11-DT",
+    "URL": "hdhomerun://1234ABCD/ch557000000-8"
+  },
+  {
+    "GuideNumber": "44.1",
+    "GuideName": "SA01",
+    "URL": "hdhomerun://1234ABCD/ch671000000-1"
+  },
+  {
+    "GuideNumber": "44.2",
+    "GuideName": "SA02",
+    "URL": "hdhomerun://1234ABCD/ch671000000-2"
+  },
+  {
+    "GuideNumber": "44.3",
+    "GuideName": "SA03",
+    "URL": "hdhomerun://1234ABCD/ch671000000-3"
+  },
+  {
+    "GuideNumber": "44.4",
+    "GuideName": "SA05",
+    "URL": "hdhomerun://1234ABCD/ch671000000-5"
+  },
+  {
+    "GuideNumber": "46.1",
+    "GuideName": "SA26-DT",
+    "URL": "hdhomerun://1234ABCD/ch683000000-3"
+  },
+  {
+    "GuideNumber": "46.2",
+    "GuideName": "SA27",
+    "URL": "hdhomerun://1234ABCD/ch683000000-4"
+  },
+  {
+    "GuideNumber": "46.3",
+    "GuideName": "SA28",
+    "URL": "hdhomerun://1234ABCD/ch683000000-5"
+  },
+  {
+    "GuideNumber": "46.4",
+    "GuideName": "SA29",
+    "URL": "hdhomerun://1234ABCD/ch683000000-6"
+  },
+  {
+    "GuideNumber": "46.5",
+    "GuideName": "SA30",
+    "URL": "hdhomerun://1234ABCD/ch683000000-7"
+  },
+  {
+    "GuideNumber": "46.6",
+    "GuideName": "SA31",
+    "URL": "hdhomerun://1234ABCD/ch683000000-8"
+  },
+  {
+    "GuideNumber": "51.2",
+    "GuideName": "SA23-DT",
+    "URL": "hdhomerun://1234ABCD/ch57000000-3"
+  },
+  {
+    "GuideNumber": "54.1",
+    "GuideName": "SA53-DT",
+    "URL": "hdhomerun://1234ABCD/ch665000000-1"
+  },
+  {
+    "GuideNumber": "56.1",
+    "GuideName": "SA69",
+    "URL": "hdhomerun://1234ABCD/ch605000000-3"
+  },
+  {
+    "GuideNumber": "57.1",
+    "GuideName": "SA33-DT",
+    "URL": "hdhomerun://1234ABCD/ch521000000-3"
+  },
+  {
+    "GuideNumber": "57.2",
+    "GuideName": "SA34-DT",
+    "URL": "hdhomerun://1234ABCD/ch521000000-4"
+  },
+  {
+    "GuideNumber": "57.3",
+    "GuideName": "SA35-DT",
+    "URL": "hdhomerun://1234ABCD/ch521000000-5"
+  },
+  {
+    "GuideNumber": "67.1",
+    "GuideName": "SA36-DT",
+    "URL": "hdhomerun://1234ABCD/ch623000000-3"
+  },
+  {
+    "GuideNumber": "67.2",
+    "GuideName": "Net K 37",
+    "URL": "hdhomerun://1234ABCD/ch623000000-4"
+  },
+  {
+    "GuideNumber": "67.3",
+    "GuideName": "SA38-DT",
+    "URL": "hdhomerun://1234ABCD/ch623000000-5"
+  }
+]

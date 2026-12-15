@@ -1,0 +1,65 @@
+# Distribution: Homebrew
+
+`hdhr-legacy` ships as a Homebrew formula from a personal tap. The formula template is
+[packaging/homebrew/hdhr-legacy.rb](../packaging/homebrew/hdhr-legacy.rb). It builds from source with
+SwiftPM and pulls in `libhdhomerun`, which provides `hdhomerun_config`, as a dependency.
+
+## End-user install (once published)
+
+```bash
+brew install bwente/tap/hdhr-legacy
+hdhr-legacy discover
+```
+
+## Publishing a release
+
+Prerequisites, all one-time decisions for the maintainer:
+
+1. ~~Choose a license~~ Done: `LGPL-2.1-or-later` (matches libhdhomerun). `LICENSE` is in the repo and the formula has the `license` line.
+2. ~~Create the GitHub repository~~ Done: https://github.com/bwente/hdhr-legacy
+3. **Create the tap repository** `bwente/homebrew-tap` (the `homebrew-` prefix is required). Add `Formula/`.
+
+For each release:
+
+```bash
+# 1. Bump CLI.version in Sources/hdhr-legacy/CLI.swift, commit, then tag
+git tag v0.1.0 && git push origin v0.1.0
+
+# 2. Hash the tarball GitHub generates for the tag
+curl -sL https://github.com/bwente/hdhr-legacy/archive/refs/tags/v0.1.0.tar.gz | shasum -a 256
+
+# 3. Copy packaging/homebrew/hdhr-legacy.rb to homebrew-tap/Formula/hdhr-legacy.rb,
+#    fill in the sha256, commit and push the tap.
+
+# 4. Check it
+brew install --build-from-source bwente/tap/hdhr-legacy
+brew test hdhr-legacy
+brew audit --strict --online bwente/tap/hdhr-legacy
+```
+
+## What the formula does
+
+- **Build:** `swift build --disable-sandbox -c release --product hdhr-legacy`. SwiftPM's sandbox cannot nest inside Homebrew's.
+- **Requirements:** Xcode 16 or later at build time. The result links only to system frameworks.
+- **Runtime:** `hdhomerun_config` from the `libhdhomerun` dependency. The CLI uses `$HDHOMERUN_CONFIG` if set, otherwise looks in `/opt/homebrew/bin`, `/usr/local/bin` and `PATH`.
+- **`brew test`:** offline only. It checks `--version`, parses a five-line scan transcript, and checks the exact registration payload. It never touches a tuner or the network.
+
+## Verification status (2026-12-14)
+
+| Check | Result |
+|-------|--------|
+| Formula's build command on a clean source tarball | ✅ release build OK; binary links only system libraries |
+| Formula's test steps (version, parse, payload) | ✅ pass |
+| `brew style` on the formula installed in a tap | ✅ clean |
+| `brew install --build-from-source` via a local tap | ⛔ blocked on the dev Mac: Homebrew refuses to build because the installed Command Line Tools predate macOS 27 |
+| `brew audit --strict` | ⛔ blocked by the same check |
+
+To unblock the full Homebrew run on the dev Mac, update the Command Line Tools for Xcode 27 from Software Update. If no update is offered:
+
+```bash
+sudo rm -rf /Library/Developer/CommandLineTools
+```
+
+```bash
+sudo xcode-select --install
+```

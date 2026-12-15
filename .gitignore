@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+*.xcuserstate
+DerivedData/
+# never commit extracted SiliconDust binaries
+vendor-extract/
+lineup-*.json
+registration-*.json
+# real device data, never commit
+local/

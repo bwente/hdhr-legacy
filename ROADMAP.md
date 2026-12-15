@@ -1,0 +1,38 @@
+# Roadmap
+
+## Phase 1: Research ✅ (2026-12-14)
+- [x] Download and statically unpack the Windows installer (Advanced Installer SFX → MSI and CAB)
+- [x] Identify the registration component (`hdhomerun_setup.exe`, `ChannelsUploadLegacyChannelList`)
+- [x] Identify the endpoint and payload format (`POST api.hdhomerun.com/device/sync?LegacyChannelScan=1&DeviceAuth=…`)
+- [x] Confirm the root cause on hardware: the cloud lineup is `null`
+- [ ] Optional: confirm the HTTP method and headers at IL level (needs ILSpy and the .NET SDK)
+
+## Phase 2: Command line proof of concept ✅ (2026-12-14)
+- [x] Swift package: `HDHRScan`, `HDHRDevice`, `HDHRRegistration`, `hdhr-legacy` CLI
+- [x] Scan parser and unit tests against `tests/fixtures/` (30 tests)
+- [x] Commands: `discover`, `info`, `status`, `scan`, `parse`, `list`, `payload`, `register`, `verify`
+- [x] Busy-tuner protection, clean Ctrl-C cancellation, tuner reset after scan (tested on hardware)
+- [x] `register` with mandatory typed confirmation, dry run, redacted request/response record
+- [x] Request verified byte for byte against a local capture listener (nothing sent to SiliconDust)
+- [x] **Gate:** a single approved test POST to `/device/sync` returned HTTP 200 (docs/research.md §6)
+- [x] **Gate:** `GET /api/lineup` returns 69 entries for the device
+- [x] **Gate:** the official HDHomeRun app on macOS recognizes the channels (user-confirmed)
+- [ ] Test re-registration: does it replace the lineup, and do excluded channels disappear?
+- [ ] Factory-reset end-to-end test (the project's success criterion)
+
+## Distribution: Homebrew (current focus)
+- [x] `hdhr-legacy --version`
+- [x] Formula template `packaging/homebrew/hdhr-legacy.rb`; its build and test steps verified on a clean tarball
+- [x] License: LGPL-2.1-or-later
+- [x] GitHub repo: https://github.com/bwente/hdhr-legacy
+- [ ] Create the `bwente/homebrew-tap` repo
+- [ ] Tag v0.1.0, fill in the sha256, publish the tap
+- [ ] Full `brew install` / `brew test` / `brew audit` run (needs Command Line Tools updated for macOS 27)
+
+## Phase 3: SwiftUI application (deferred; build only if non-technical users need it)
+- Workflow: Discover → Scan → Review → Register
+- Replace `hdhomerun_config` with direct libhdhomerun linking
+- Diagnostics, JSON export, accessibility, light and dark appearance
+
+## Fallback (only if Phase 2 registration fails)
+- Local compatibility service that exposes the legacy tuner through a modern `discover.json` / `lineup.json` interface. This is a separate architecture, not a dependency of the main design.

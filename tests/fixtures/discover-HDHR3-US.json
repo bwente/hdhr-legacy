@@ -1,0 +1,12 @@
+{
+  "FriendlyName": "HDHomeRun DUAL",
+  "ModelNumber": "HDHR3-US",
+  "Legacy": 1,
+  "FirmwareName": "hdhomerun3_atsc",
+  "FirmwareVersion": "20261212",
+  "DeviceID": "1234ABCD",
+  "DeviceAuth": "REDACTED",
+  "TunerCount": 2,
+  "BaseURL": "http://192.0.2.10:80",
+  "LineupURL": "https://api.hdhomerun.com/api/lineup?DeviceAuth=REDACTED"
+}
