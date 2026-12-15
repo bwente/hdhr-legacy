@@ -6,7 +6,7 @@
 class HdhrLegacy < Formula
   desc "Scan and register channel lineups for legacy HDHomeRun tuners without Windows"
   homepage "https://github.com/bwente/hdhr-legacy"
-  url "https://github.com/bwente/hdhr-legacy/archive/refs/tags/v0.1.0.tar.gz"
+  url "https://github.com/bwente/hdhr-legacy/archive/refs/tags/v0.2.0.tar.gz"
   sha256 "REPLACE_WITH_SHA256_OF_RELEASE_TARBALL"
   license "LGPL-2.1-or-later"
 

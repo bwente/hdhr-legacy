@@ -31,6 +31,7 @@
 - [x] GitHub repo: https://github.com/bwente/hdhr-legacy
 - [x] Tap published: https://github.com/bwente/homebrew-tap
 - [x] v0.1.0 tagged; formula sha256 filled in
+- [x] v0.2.0: adds `hdhr-legacy review`
 - [x] Full `brew install` / `brew test` / `brew audit --strict --online` / `brew audit --new` from the published tap: all pass
 
 ## Phase 3: SwiftUI application (deferred; build only if non-technical users need it)

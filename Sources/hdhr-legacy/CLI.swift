@@ -6,7 +6,7 @@ import HDHRScan
 
 @main
 struct CLI {
-    static let version = "0.1.0"
+    static let version = "0.2.0"
 
     static let usage = """
     hdhr-legacy: scan and register channel lineups for legacy HDHomeRun tuners
