@@ -134,12 +134,16 @@ public struct LineupDocument: Codable, Sendable {
     public var firmware: String?
     public var tuner: Int?
     public var scannedAt: Date?
+    /// The tuner's LAN address at scan time, used when broadcast discovery gets no reply.
+    /// Optional, so lineup files written before it existed still load.
+    public var deviceIP: String?
     public var channels: [Channel]
 
     public init(
         deviceID: String?, model: String?, firmware: String?, tuner: Int?, scannedAt: Date?,
-        channels: [Channel]
+        channels: [Channel], deviceIP: String? = nil
     ) {
+        self.deviceIP = deviceIP
         self.format = Self.formatIdentifier
         self.version = 1
         self.deviceID = deviceID

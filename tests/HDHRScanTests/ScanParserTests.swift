@@ -156,3 +156,15 @@ struct LineupDocumentTests {
         #expect(decoded.deviceID == "1234ABCD")
     }
 }
+
+@Suite struct LineupDeviceIPTests {
+    @Test func deviceIPRoundTripsAndIsOptional() throws {
+        let doc = LineupDocument(deviceID: "1234ABCD", model: nil, firmware: nil, tuner: 0, scannedAt: nil,
+                                 channels: [], deviceIP: "192.0.2.10")
+        let decoded = try JSONDecoder().decode(LineupDocument.self, from: try doc.encoded())
+        #expect(decoded.deviceIP == "192.0.2.10")
+        let old = #"{"format":"hdhr-legacy-lineup","version":1,"deviceID":"1234ABCD","channels":[]}"#
+        let legacy = try JSONDecoder().decode(LineupDocument.self, from: Data(old.utf8))
+        #expect(legacy.deviceIP == nil)
+    }
+}

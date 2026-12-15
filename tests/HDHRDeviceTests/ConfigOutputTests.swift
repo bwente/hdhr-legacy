@@ -82,3 +82,13 @@ import Testing
         #expect(d.lineupURL?.hasPrefix("https://api.hdhomerun.com/api/lineup?DeviceAuth=") == true)
     }
 }
+
+@Suite struct DeviceMatchingTests {
+    @Test func matchesByIDOrIP() {
+        let d = DiscoveredDevice(deviceID: "1234ABCD", ipAddress: "192.0.2.10")
+        #expect(d.matches("1234abcd"))
+        #expect(d.matches("192.0.2.10"))
+        #expect(!d.matches("1234ABCE"))
+        #expect(!d.matches("192.0.2.1"))
+    }
+}

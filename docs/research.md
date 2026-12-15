@@ -109,6 +109,11 @@ The full reconstructed format is in [protocol.md](protocol.md).
 
 Still open: B4 (DeviceAuth rotation), B5 (name normalization), B6 (geo checks), whether a re-registration fully replaces the previous lineup, and whether excluded channels disappear on re-registration.
 
+### 6.1 Re-registration with fewer channels (2026-12-14, user-approved)
+
+- **VERIFIED:** A second `/device/sync` POST with a smaller lineup (33 of 69 channels, chosen with `hdhr-legacy review`) returned success, and `GET /api/lineup` afterwards returned exactly 33 entries. Re-registration **replaces** the cloud lineup; excluded channels are removed, not kept.
+- **UNKNOWN:** How quickly the official app picks up the change (it may cache the lineup until restarted).
+
 ## 7. Unsuccessful or rejected approaches
 
 - `hdhomerun_config … get /lineup/location` and `/lineup/scan` return `ERROR: unknown getset variable` on the HDHR3. The legacy firmware has no on-device lineup support.

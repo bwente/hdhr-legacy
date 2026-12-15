@@ -9,6 +9,11 @@ public struct DiscoveredDevice: Hashable, Sendable, Codable {
         self.deviceID = deviceID
         self.ipAddress = ipAddress
     }
+
+    /// True if `idOrIP` names this device by ID (any case) or by IP address.
+    public func matches(_ idOrIP: String) -> Bool {
+        deviceID.caseInsensitiveCompare(idOrIP) == .orderedSame || ipAddress == idOrIP
+    }
 }
 
 /// `/tunerN/status`, e.g. `ch=8vsb:599000000 lock=8vsb ss=85 snq=77 seq=100 bps=19394080 pps=0`.

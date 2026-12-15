@@ -20,7 +20,7 @@ struct CLI {
       hdhr-legacy list     <lineup.json>
       hdhr-legacy review   <lineup.json> [--out FILE]
       hdhr-legacy payload  <lineup.json> [--exclude 65.4,52.2] [--pretty]
-      hdhr-legacy register <device> --lineup FILE [--exclude LIST] [--dry-run] [--content-type json|none|TYPE]
+      hdhr-legacy register <device> --lineup FILE [--exclude LIST] [--dry-run] [--ip ADDR] [--content-type json|none|TYPE]
       hdhr-legacy verify   <device>
       hdhr-legacy --version
 
@@ -35,6 +35,8 @@ struct CLI {
       --exclude LIST     Comma-separated virtual channels to leave out of the registration
                          (or use `review` to tick channels interactively)
       --dry-run          Show exactly what would be sent, but send nothing
+      --ip ADDR          Tuner address to try if network discovery gets no reply
+                         (lineups from a scan remember it automatically)
       -v                 Verbose: log hdhomerun_config commands and replies
 
     PRIVACY
@@ -227,10 +229,11 @@ struct CLI {
             Out.err("Raw scan saved: \(url.path)")
         }
         try finishLineup(result: result, deviceID: id, model: info.hardwareModel, firmware: info.firmwareVersion,
-                         tuner: tuner, outPath: args.options["out"] ?? "lineup-\(id).json")
+                         tuner: tuner, deviceIP: device.ipAddress, outPath: args.options["out"] ?? "lineup-\(id).json")
     }
 
-    func finishLineup(result: ScanResult, deviceID: String?, model: String?, firmware: String?, tuner: Int?, outPath: String?) throws {
+    func finishLineup(result: ScanResult, deviceID: String?, model: String?, firmware: String?, tuner: Int?,
+                      deviceIP: String? = nil, outPath: String?) throws {
         let channels = ChannelBuilder.channels(from: result)
         print(Out.channelTable(channels))
         print("Frequencies scanned: \(result.frequencies.count), locked: \(result.lockedFrequencies.count)")
@@ -245,7 +248,7 @@ struct CLI {
         }
         if let outPath {
             let doc = LineupDocument(deviceID: deviceID, model: model, firmware: firmware, tuner: tuner,
-                                     scannedAt: Date(), channels: channels)
+                                     scannedAt: Date(), channels: channels, deviceIP: deviceIP)
             let url = try Out.write(try doc.encoded(), to: outPath)
             Out.err("Lineup saved: \(url.path)")
             Out.err("Choose channels with: hdhr-legacy review \(url.path)  (or edit \"enabled\" / use --exclude)")
@@ -315,7 +318,8 @@ struct CLI {
         let config = try requireConfig()
         guard let lineupPath = args.options["lineup"] else { throw CLIError.usage("register needs --lineup FILE") }
         let doc = try loadLineup(lineupPath)
-        let device = try config.resolve(try args.positional(0, "device"))
+        let device = try config.resolve(try args.positional(0, "device"),
+                                        fallbackIP: args.options["ip"] ?? doc.deviceIP)
 
         if let docID = doc.deviceID, docID.caseInsensitiveCompare(device.deviceID) != .orderedSame {
             throw CLIError.failure("Lineup was scanned on \(docID) but the target device is \(device.deviceID). Rescan on the target device.")
@@ -341,7 +345,7 @@ struct CLI {
         case "none": nil
         case let other: other
         }
-        var client = CloudClient()
+        var client = CloudClient(version: CLI.version)
         if let base = args.options["api-base"] {
             guard let url = URL(string: base) else { throw CLIError.usage("invalid --api-base") }
             client.apiBase = url
@@ -423,7 +427,7 @@ struct CLI {
         guard let lineupURL = discover.lineupURL else {
             throw CLIError.failure("discover.json has no LineupURL; this device serves its lineup locally.")
         }
-        let response = try await CloudClient().fetchLineup(lineupURL: lineupURL)
+        let response = try await CloudClient(version: CLI.version).fetchLineup(lineupURL: lineupURL)
         print("GET \(Redact.deviceAuth(lineupURL, token: discover.deviceAuth)) → HTTP \(response.statusCode)")
         let summary = CloudLineupSummary(body: response.body)
         if summary.isNull {

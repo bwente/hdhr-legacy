@@ -69,6 +69,8 @@ func channel(_ v: String, _ name: String, freq: Int = 599_000_000, prog: Int = 1
         #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/json")
         let noType = try client.syncRequest(deviceAuth: "x", payload: "{}", contentType: nil)
         #expect(noType.value(forHTTPHeaderField: "Content-Type") == nil)
+        let versioned = try CloudClient(version: "9.8.7").syncRequest(deviceAuth: "x", payload: "{}")
+        #expect(versioned.value(forHTTPHeaderField: "User-Agent") == "hdhr-legacy-setup/9.8.7 (macOS; open source)")
     }
 
     @Test func redaction() {

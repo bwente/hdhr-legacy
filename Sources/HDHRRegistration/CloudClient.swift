@@ -47,14 +47,18 @@ public enum CloudError: Error, CustomStringConvertible {
 /// Client for the SiliconDust cloud endpoints used by legacy tuners.
 public struct CloudClient: Sendable {
     public static let defaultAPIBase = URL(string: "https://api.hdhomerun.com")!
-    public static let userAgent = "hdhr-legacy-setup/0.1 (macOS; open source)"
+    public static func userAgent(version: String) -> String {
+        "hdhr-legacy-setup/\(version) (macOS; open source)"
+    }
 
     public var apiBase: URL
     public var timeout: TimeInterval
+    public var userAgent: String
 
-    public init(apiBase: URL = CloudClient.defaultAPIBase, timeout: TimeInterval = 30) {
+    public init(apiBase: URL = CloudClient.defaultAPIBase, timeout: TimeInterval = 30, version: String = "dev") {
         self.apiBase = apiBase
         self.timeout = timeout
+        self.userAgent = Self.userAgent(version: version)
     }
 
     /// `POST /device/sync?LegacyChannelScan=1&DeviceAuth=<token>` (docs/protocol.md §3.2).
@@ -77,7 +81,7 @@ public struct CloudClient: Sendable {
         var request = URLRequest(url: try syncURL(deviceAuth: deviceAuth), timeoutInterval: timeout)
         request.httpMethod = "POST"
         request.httpBody = Data(payload.utf8)
-        request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         if let contentType { request.setValue(contentType, forHTTPHeaderField: "Content-Type") }
         request.cachePolicy = .reloadIgnoringLocalCacheData
         return request
@@ -92,7 +96,7 @@ public struct CloudClient: Sendable {
     public func fetchLineup(lineupURL: String) async throws -> CloudResponse {
         guard let url = URL(string: lineupURL) else { throw CloudError.invalidURL(Redact.deviceAuth(lineupURL, token: nil)) }
         var request = URLRequest(url: url, timeoutInterval: timeout)
-        request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
+        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         request.cachePolicy = .reloadIgnoringLocalCacheData
         return try await perform(request)
     }

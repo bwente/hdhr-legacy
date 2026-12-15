@@ -75,12 +75,19 @@ public struct HDHomeRunConfig: Sendable {
     }
 
     /// Resolve a device ID or IP address to a discovered device.
-    public func resolve(_ idOrIP: String) throws -> DiscoveredDevice {
+    ///
+    /// Broadcast discovery occasionally gets no reply. When `fallbackIP` is given (the address
+    /// recorded at scan time, or `--ip`), the device is asked directly at that address and is
+    /// accepted only if it reports the requested device ID.
+    public func resolve(_ idOrIP: String, fallbackIP: String? = nil) throws -> DiscoveredDevice {
         let devices = try discover()
-        if let match = devices.first(where: {
-            $0.deviceID.caseInsensitiveCompare(idOrIP) == .orderedSame || $0.ipAddress == idOrIP
-        }) {
+        if let match = devices.first(where: { $0.matches(idOrIP) }) {
             return match
+        }
+        if let ip = fallbackIP, ConfigOutput.isDeviceID(idOrIP),
+           let output = try? run(["discover", ip]),
+           let d = ConfigOutput.parseDiscover(output.stdout).first(where: { $0.matches(idOrIP) }) {
+            return d
         }
         // Discovery may be blocked across subnets; an IP can still be addressed directly.
         if !ConfigOutput.isDeviceID(idOrIP) {

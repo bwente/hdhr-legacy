@@ -9,7 +9,7 @@ struct Arguments {
 
     /// Options that take a value; everything else starting with `-` is a flag.
     static let valued: Set<String> = [
-        "tuner", "source", "out", "raw", "device-id", "lineup", "exclude", "content-type", "api-base",
+        "tuner", "source", "out", "raw", "device-id", "lineup", "exclude", "content-type", "api-base", "ip",
     ]
 
     init(_ args: [String]) throws {

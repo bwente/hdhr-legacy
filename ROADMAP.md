@@ -17,12 +17,13 @@
 - [x] **Gate:** a single approved test POST to `/device/sync` returned HTTP 200 (docs/research.md §6)
 - [x] **Gate:** `GET /api/lineup` returns 69 entries for the device
 - [x] **Gate:** the official HDHomeRun app on macOS recognizes the channels (user-confirmed)
-- [ ] Test re-registration: does it replace the lineup, and do excluded channels disappear?
+- [x] Re-registration replaces the cloud lineup; excluded channels disappear (VERIFIED, research.md §6.1)
 - [ ] Factory-reset end-to-end test (the project's success criterion)
 
 ## Channel selection
 - [x] `hdhr-legacy review`: interactive terminal checklist (tested through a pseudo-terminal; 6 model tests)
-- [ ] Test re-registration with fewer channels: does the cloud lineup drop the excluded ones?
+- [x] Re-registration with fewer channels drops the excluded ones (69 → 33, VERIFIED)
+- [x] `register` falls back to the tuner address saved at scan time (or `--ip`) when broadcast discovery gets no reply
 
 ## Distribution: Homebrew (current focus)
 - [x] `hdhr-legacy --version`
