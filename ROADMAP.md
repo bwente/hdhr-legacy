@@ -9,7 +9,7 @@
 
 ## Phase 2: Command line proof of concept ✅ (2026-12-14)
 - [x] Swift package: `HDHRScan`, `HDHRDevice`, `HDHRRegistration`, `hdhr-legacy` CLI
-- [x] Scan parser and unit tests against `tests/fixtures/` (30 tests)
+- [x] Scan parser and unit tests against `tests/fixtures/` (36 tests)
 - [x] Commands: `discover`, `info`, `status`, `scan`, `parse`, `list`, `payload`, `register`, `verify`
 - [x] Busy-tuner protection, clean Ctrl-C cancellation, tuner reset after scan (tested on hardware)
 - [x] `register` with mandatory typed confirmation, dry run, redacted request/response record
@@ -19,6 +19,10 @@
 - [x] **Gate:** the official HDHomeRun app on macOS recognizes the channels (user-confirmed)
 - [ ] Test re-registration: does it replace the lineup, and do excluded channels disappear?
 - [ ] Factory-reset end-to-end test (the project's success criterion)
+
+## Channel selection
+- [x] `hdhr-legacy review`: interactive terminal checklist (tested through a pseudo-terminal; 6 model tests)
+- [ ] Test re-registration with fewer channels: does the cloud lineup drop the excluded ones?
 
 ## Distribution: Homebrew (current focus)
 - [x] `hdhr-legacy --version`

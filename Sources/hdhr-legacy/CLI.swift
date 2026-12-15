@@ -18,6 +18,7 @@ struct CLI {
       hdhr-legacy scan     <device> [--tuner N] [--source antenna|cable] [--out FILE] [--raw FILE] [--force]
       hdhr-legacy parse    <scan.txt> [--device-id ID] [--out FILE]
       hdhr-legacy list     <lineup.json>
+      hdhr-legacy review   <lineup.json> [--out FILE]
       hdhr-legacy payload  <lineup.json> [--exclude 65.4,52.2] [--pretty]
       hdhr-legacy register <device> --lineup FILE [--exclude LIST] [--dry-run] [--content-type json|none|TYPE]
       hdhr-legacy verify   <device>
@@ -32,6 +33,7 @@ struct CLI {
       --raw FILE         Also save the raw scan transcript
       --force            Scan a tuner even if it appears to be in use
       --exclude LIST     Comma-separated virtual channels to leave out of the registration
+                         (or use `review` to tick channels interactively)
       --dry-run          Show exactly what would be sent, but send nothing
       -v                 Verbose: log hdhomerun_config commands and replies
 
@@ -61,6 +63,7 @@ struct CLI {
             case "scan": try await cli.scan(args)
             case "parse": try cli.parse(args)
             case "list": try cli.list(args)
+            case "review": try cli.review(args)
             case "payload": try cli.payload(args)
             case "register": try await cli.register(args)
             case "verify": try await cli.verify(args)
@@ -245,7 +248,7 @@ struct CLI {
                                      scannedAt: Date(), channels: channels)
             let url = try Out.write(try doc.encoded(), to: outPath)
             Out.err("Lineup saved: \(url.path)")
-            Out.err("Edit \"enabled\" in that file, or use --exclude, to leave channels out of the registration.")
+            Out.err("Choose channels with: hdhr-legacy review \(url.path)  (or edit \"enabled\" / use --exclude)")
         }
     }
 
@@ -276,6 +279,11 @@ struct CLI {
         let doc = try loadLineup(try args.positional(0, "lineup.json"))
         print("Device \(doc.deviceID ?? "?")  model \(doc.model ?? "?")  scanned \(doc.scannedAt.map { "\($0)" } ?? "?")")
         print(Out.channelTable(doc.channels))
+    }
+
+    func review(_ args: Arguments) throws {
+        let path = try args.positional(0, "lineup.json")
+        try Review.run(document: try loadLineup(path), path: path, outPath: args.options["out"])
     }
 
     func payload(_ args: Arguments) throws {

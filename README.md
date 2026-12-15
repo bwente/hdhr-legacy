@@ -33,14 +33,14 @@ Typical workflow:
 hdhr-legacy discover                                   # find tuners
 hdhr-legacy info 1234ABCD                              # model, firmware, tuner availability
 hdhr-legacy scan 1234ABCD --source antenna --raw scan.txt   # writes lineup-1234ABCD.json
-hdhr-legacy list lineup-1234ABCD.json                  # review
+hdhr-legacy review lineup-1234ABCD.json                # tick the channels to register
 hdhr-legacy register 1234ABCD --lineup lineup-1234ABCD.json --exclude 65.4 --dry-run
 hdhr-legacy register 1234ABCD --lineup lineup-1234ABCD.json   # asks you to type REGISTER
 hdhr-legacy verify 1234ABCD                            # what the official app will see
 ```
 
 - `scan` picks an idle tuner and refuses a busy one unless `--force` is passed. Ctrl-C stops the scan cleanly and releases the tuner.
-- Channels can be left out with `--exclude` or by setting `"enabled": false` in the lineup file.
+- `review` opens an interactive checklist: arrow keys or `j`/`k` to move, space to toggle, `a`/`n` for all or none, `s` to save, `q` to quit. Channels can also be left out with `--exclude` or by setting `"enabled": false` in the lineup file.
 - `parse` and `payload` work offline on saved scan transcripts.
 - `-v` logs every `hdhomerun_config` command and reply.
 
